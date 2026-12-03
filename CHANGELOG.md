@@ -1,0 +1,42 @@
+# Changelog
+
+Notable changes to WAudioSticker are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- WhatsApp bot `!hd` / `!video` / `!mp4` / `!hd264` commands: send a video as a document and receive it back as a normal MP4 video message without recompression (passthrough for H.264/AAC MP4, lossless remux for HEVC/other containers, high-quality H.264 re-encode only when required).
+- Local media worker endpoint `/prepare-hd-video` (probe, remux/transcode, thumbnail).
+
+## [17.0.0] - 2026-11-30
+
+### Added
+- WhatsApp bot support for image, video, GIF and audio files sent as documents, using MIME type and filename-extension detection.
+- Bilingual `!help` / `!ayuda` output, including a tip to send choppy or low-FPS source videos as documents to avoid WhatsApp's pre-processing compression.
+- A WhatsApp **Unlink number** action with a confirmation dialog.
+
+### Improved
+- Baileys keep-alive configuration and automatic reconnection with progressive backoff and a single pending reconnect timer.
+- Signal-session refresh with per-chat caching, success TTL and retry cooldown before media delivery.
+- App-to-bot language synchronization.
+- GIF document routing so the Kotlin media worker passes the GIF flag to both conversion engines.
+- Colab patch recovery and safe re-execution checks for the v17 build pipeline.
+
+## [16.0.0] - 2026-11-29
+
+### Added
+- Masonry-style sticker library with search, quick filters, density controls, folder collage covers and a radial action menu.
+- Reusable color and gradient studio with HSV, HEX and RGB controls, recent/favorite colors, and multi-stop linear and radial gradients.
+- Lightweight Undo / Redo history and cooperative cancellation for interactive sticker processing.
+- Lottie Compose animations with theme-aware tinting and system animation-scale support.
+
+### Changed
+- Moved the language selector to the top of Settings.
+- Updated launcher icon selection while preserving adaptive and monochrome icon assets.
+- Improved the video trim timeline with a filmstrip, live playhead and independent start/end/range gestures.
+- Moved the bot media worker into the dedicated foreground service process and added on-demand background locks.
+
+---
+
+[17.0.0]: https://github.com/t6mas/WAudioSticker/releases/tag/v17.0.0
+[16.0.0]: https://github.com/t6mas/WAudioSticker/releases/tag/v16.0.0
